@@ -2,9 +2,9 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import type { Kundendaten } from '../lib/buchung.ts';
-import { euro, umfang } from '../lib/feld.ts';
+import { anzahlFelder, euro } from '../lib/feld.ts';
 import type { FeldFehler } from '../lib/kundendaten.ts';
-import { PREIS_CENT, PREIS_HINWEIS, PREIS_QM_CENT, VEREIN } from '../verein.ts';
+import { PREIS_CENT, PREIS_HINWEIS, VEREIN } from '../verein.ts';
 
 export interface Ergebnis {
   nummer: string;
@@ -93,7 +93,7 @@ export function Bestellformular({ felder, onZurueck, onFertig }: Props) {
       <dl className="summe">
         <div>
           <dt>
-            {umfang(felder.length)} zu je {euro(PREIS_QM_CENT)}
+            {anzahlFelder(felder.length)} zu je {euro(PREIS_CENT)}
           </dt>
           <dd>{euro(felder.length * PREIS_CENT)}</dd>
         </div>

@@ -23,9 +23,8 @@ export const PLATZ = { spalten: 20, reihen: 31, laenge: 95, breite: 65 };
 /** Größe eines Feldes. Rechnerisch sind es 4,75 x 2,10 m, also gerundet 10 m². */
 export const FELD_QM = 10;
 
-/** Preis je Quadratmeter und je Feld in Cent. */
-export const PREIS_QM_CENT = 2000;
-export const PREIS_CENT = PREIS_QM_CENT * FELD_QM;
+/** Preis je Feld in Cent. */
+export const PREIS_CENT = 2000;
 
 /** Steht unter der Summe, zum Beispiel "inkl. 19 % MwSt." oder "umsatzsteuerfrei". */
 export const PREIS_HINWEIS: string = '';

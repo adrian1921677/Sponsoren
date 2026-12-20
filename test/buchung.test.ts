@@ -113,7 +113,7 @@ test('das Raster füllt den Platz von 95 x 65 m', () => {
   assert.equal(FELD.breite * PLATZ.spalten, 95);
   assert.equal(FELD.hoehe * PLATZ.reihen, 65);
   assert.equal(Math.round(FELD.breite * FELD.hoehe), FELD_QM);
-  assert.equal(PREIS_CENT, 20_000);
+  assert.equal(PREIS_CENT, 2_000);
 });
 
 test('Vorschläge überschneiden sich nicht', () => {

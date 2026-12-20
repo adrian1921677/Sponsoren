@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ANZAHL_FELDER, anzahlFelder, beschreibe, euro, schlageVor, umfang } from '../lib/feld.ts';
-import { ENTWICKLER, FELD_QM, JAHR, MAX_FELDER, PLATZ, PREIS_CENT, PREIS_HINWEIS, PREIS_QM_CENT, VEREIN } from '../verein.ts';
+import { ENTWICKLER, FELD_QM, JAHR, MAX_FELDER, PLATZ, PREIS_CENT, PREIS_HINWEIS, VEREIN } from '../verein.ts';
 import type { Pinsel } from '../szene/szene.ts';
 import { Bestellformular, type Ergebnis } from './Bestellformular.tsx';
 import { Spielfeld, type SpielfeldGriff } from './Spielfeld.tsx';
@@ -108,8 +108,8 @@ export function Platzwahl() {
           <>
             <h1>Ihr Feld auf unserem neuen Kunstrasen</h1>
             <p className="einleitung">
-              Wählen Sie Ihre Felder direkt auf dem Platz aus. Der Quadratmeter kostet{' '}
-              {euro(PREIS_QM_CENT)}, ein Feld mit {FELD_QM}&nbsp;m² also {euro(PREIS_CENT)}.
+              Wählen Sie Ihre Felder direkt auf dem Platz aus. Ein Feld hat {FELD_QM}&nbsp;m² und kostet{' '}
+              {euro(PREIS_CENT)}.
             </p>
 
             <fieldset className="flaechen">
