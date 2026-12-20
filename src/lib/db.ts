@@ -59,5 +59,21 @@ function datenbank(): Promise<Datenbank> {
   return speicher.sponsorenDb;
 }
 
+/** Prüft, ob die Datenbank benutzbar ist. Liefert sonst einen Hinweis, was in Vercel zu tun ist. */
+export async function datenbankProblem(): Promise<string | null> {
+  if (process.env.VERCEL && !process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
+    return 'Es ist noch keine Datenbank verbunden. Bitte in Vercel unter Storage eine Neon Datenbank anlegen, mit diesem Projekt verbinden und danach neu deployen.';
+  }
+  try {
+    await abfrage('select 1 from bestellungen, plaetze, ratenlimit limit 1');
+    return null;
+  } catch (fehler) {
+    console.error('Datenbank nicht benutzbar', fehler);
+    return (fehler as { code?: string }).code === '42P01'
+      ? 'Die Datenbank ist verbunden, aber die Tabellen fehlen noch. Bitte in Vercel einmal neu deployen.'
+      : 'Die Datenbank ist nicht erreichbar. Bitte in Vercel die Verbindung unter Storage prüfen.';
+  }
+}
+
 export const abfrage: Abfrage = async (sql, werte) => (await datenbank()).abfrage(sql, werte);
 export const transaktion = async <T>(fn: (q: Abfrage) => Promise<T>) => (await datenbank()).transaktion(fn);

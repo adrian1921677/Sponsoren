@@ -3,6 +3,7 @@ import { Bestaetigen } from '../../components/Bestaetigen.tsx';
 import { Bearbeiten } from '../../components/Bearbeiten.tsx';
 import { Eintragen } from '../../components/Eintragen.tsx';
 import { bestellnummer, ladeBestellungen } from '../../lib/buchung.ts';
+import { datenbankProblem } from '../../lib/db.ts';
 import { ANZAHL_FELDER, beschreibe, euro, umfang, zahl } from '../../lib/feld.ts';
 import { adminEingerichtet, istAdmin } from '../../lib/schutz.ts';
 import { abmelden, anmelden, bearbeite } from './aktionen.ts';
@@ -20,6 +21,15 @@ const datum = (d: Date) =>
   new Date(d).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
 
 export default async function Verwaltung({ searchParams }: { searchParams: Promise<{ fehler?: string }> }) {
+  const problem = await datenbankProblem();
+  if (problem) {
+    return (
+      <main className="anmeldung">
+        <h1>Verwaltung</h1>
+        <p>{problem}</p>
+      </main>
+    );
+  }
   if (!(await istAdmin())) {
     const meldung = FEHLER[(await searchParams).fehler ?? ''];
     return (
