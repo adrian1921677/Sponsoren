@@ -1,0 +1,13 @@
+node_modules
+.next
+.lokale-db
+.vercel
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+AGENTS.md
+# Namen vom Papierplan, nicht veröffentlichen
+patenschaften.txt
