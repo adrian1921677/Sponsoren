@@ -10,7 +10,7 @@ export interface Ergebnis {
   nummer: string;
   summeCent: number;
   mailVerschickt: boolean;
-  email: string;
+  name: string;
   anzahl: number;
 }
 
@@ -40,7 +40,7 @@ export function Bestellformular({ felder, onZurueck, onFertig }: Props) {
     }).catch(() => null);
     const inhalt = await antwort?.json().catch(() => null);
     setSendet(false);
-    if (antwort?.ok && inhalt) return onFertig({ ...inhalt, email: daten.email, anzahl: felder.length });
+    if (antwort?.ok && inhalt) return onFertig({ ...inhalt, name: daten.firma.trim(), anzahl: felder.length });
 
     setMeldung(inhalt?.meldung ?? 'Die Bestellung konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal.');
     if (inhalt?.fehler) {
@@ -100,7 +100,7 @@ export function Bestellformular({ felder, onZurueck, onFertig }: Props) {
       </dl>
       {PREIS_HINWEIS && <p className="hinweis">{PREIS_HINWEIS}</p>}
       <p className="hinweis">
-        Der Verein schickt Ihnen eine Rechnung. Informationen zur Verarbeitung Ihrer Daten finden Sie in der{' '}
+        Sie zahlen per Überweisung. Die Bankverbindung sehen Sie direkt nach der Bestellung. Informationen zur Verarbeitung Ihrer Daten finden Sie in der{' '}
         <a href={VEREIN.datenschutz} target="_blank">
           Datenschutzerklärung
         </a>

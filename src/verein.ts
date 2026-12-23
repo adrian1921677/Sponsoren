@@ -9,6 +9,12 @@ export const VEREIN = {
   datenschutz: 'https://www.vflgennebreck.de/datenschutz/',
 };
 
+/** Bankverbindung für die Überweisung. Verwendungszweck ist immer der Name des Käufers. */
+export const KONTO = {
+  empfaenger: 'Förderverein VfL Gennebreck e.V.',
+  iban: 'DE47 4545 1555 0009 6108 66',
+};
+
 export const ENTWICKLER = {
   name: 'Adrian',
   email: 'adrian@abdullahu.de',

@@ -1,4 +1,4 @@
-import { JAHR, PREIS_HINWEIS, VEREIN } from '../verein.ts';
+import { JAHR, KONTO, PREIS_HINWEIS, VEREIN } from '../verein.ts';
 import { bestellnummer, type Bestellung } from './buchung.ts';
 import { anzahlFelder, beschreibe, euro, umfang } from './feld.ts';
 
@@ -34,7 +34,12 @@ export async function sendeBestellmails(b: Bestellung): Promise<boolean> {
   const kundenText = [
     `Guten Tag ${b.ansprechpartner},`,
     '',
-    'vielen Dank für Ihre Unterstützung. Wir haben Ihre Bestellung erhalten und schicken Ihnen die Rechnung.',
+    'vielen Dank für Ihre Unterstützung. Wir haben Ihre Bestellung erhalten. Bitte überweisen Sie den Betrag auf dieses Konto:',
+    '',
+    `Empfänger: ${KONTO.empfaenger}`,
+    `IBAN: ${KONTO.iban}`,
+    `Betrag: ${euro(b.summe_cent)}`,
+    `Verwendungszweck: ${b.firma}`,
     '',
     ...details,
     '',

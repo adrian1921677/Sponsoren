@@ -9,7 +9,8 @@ const { abfrage } = await import('../src/lib/db.ts');
 const b = await import('../src/lib/buchung.ts');
 const { ANZAHL_FELDER, FELD, beschreibe, feldName, leseFelder, pruefeFelder, schlageVor } = await import('../src/lib/feld.ts');
 const { pruefeKundendaten } = await import('../src/lib/kundendaten.ts');
-const { FELD_QM, HALTEZEIT_MINUTEN, MAX_FELDER, PLATZ, PREIS_CENT } = await import('../src/verein.ts');
+const { sendeBestellmails } = await import('../src/lib/mail.ts');
+const { FELD_QM, HALTEZEIT_MINUTEN, KONTO, MAX_FELDER, PLATZ, PREIS_CENT } = await import('../src/verein.ts');
 
 const kunde = {
   firma: 'Muster GmbH', ansprechpartner: 'Kim Muster', strasse: 'Testweg 1', plz: '45549', ort: 'Sprockhövel',
@@ -107,6 +108,28 @@ test('Felder heißen wie auf dem Plan', () => {
   assert.equal(leseFelder('N15-Q17')!.length, 12);
   assert.equal(leseFelder('D')!.length, 31);
   for (const falsch of ['', 'U1', 'A32', 'A0', 'C9 bis C4', 'Hallo']) assert.equal(leseFelder(falsch), null, falsch);
+});
+
+test('die IBAN ist gültig', () => {
+  const iban = KONTO.iban.replaceAll(' ', '');
+  const ziffern = (iban.slice(4) + iban.slice(0, 4)).replace(/[A-Z]/g, (z) => String(z.charCodeAt(0) - 55));
+  assert.equal(iban.length, 22);
+  assert.equal(BigInt(ziffern) % 97n, 1n);
+});
+
+test('die Bestätigung nennt die Bankverbindung mit dem Namen des Käufers', async (t) => {
+  const mails: { to: string; text: string }[] = [];
+  t.mock.method(globalThis, 'fetch', async (_: string, anfrage: RequestInit) => {
+    mails.push(JSON.parse(String(anfrage.body)));
+    return new Response('{}');
+  });
+  Object.assign(process.env, { RESEND_API_KEY: 'test', MAIL_VON: 'verein@example.com' });
+  t.after(() => ['RESEND_API_KEY', 'MAIL_VON'].forEach((name) => delete process.env[name]));
+
+  await b.setzeAuswahl('mail', 'ip9', [600, 601]);
+  assert.equal(await sendeBestellmails(await b.bestelle('mail', [600, 601], PREIS_CENT, kunde)), true);
+  const { text } = mails.find((m) => m.to === kunde.email)!;
+  assert.match(text, /IBAN: DE47 4545 1555 0009 6108 66\nBetrag: 40\s€\nVerwendungszweck: Muster GmbH\n/);
 });
 
 test('das Raster füllt den Platz von 95 x 65 m', () => {

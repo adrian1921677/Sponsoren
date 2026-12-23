@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ANZAHL_FELDER, anzahlFelder, beschreibe, euro, schlageVor, umfang } from '../lib/feld.ts';
-import { ENTWICKLER, FELD_QM, JAHR, MAX_FELDER, PLATZ, PREIS_CENT, PREIS_HINWEIS, VEREIN } from '../verein.ts';
+import { ENTWICKLER, FELD_QM, JAHR, KONTO, MAX_FELDER, PLATZ, PREIS_CENT, PREIS_HINWEIS, VEREIN } from '../verein.ts';
 import type { Pinsel } from '../szene/szene.ts';
 import { Bestellformular, type Ergebnis } from './Bestellformular.tsx';
 import { Spielfeld, type SpielfeldGriff } from './Spielfeld.tsx';
@@ -216,22 +216,34 @@ export function Platzwahl() {
           <div role="status">
             <h1>Vielen Dank für Ihre Patenschaft</h1>
             <p className="einleitung">
-              Ihre Bestellung ist beim Verein eingegangen, die Felder sind fest für Sie vergeben. Die Rechnung kommt an {ergebnis.email}.
+              Ihre Bestellung ist beim Verein eingegangen, die Felder sind fest für Sie vergeben. Bitte überweisen Sie den
+              Betrag auf dieses Konto.
             </p>
-            <dl className="summe">
+            <dl className="summe ueberweisung">
               <div>
-                <dt>Bestellnummer</dt>
-                <dd>{ergebnis.nummer}</dd>
+                <dt>Empfänger</dt>
+                <dd>{KONTO.empfaenger}</dd>
               </div>
               <div>
-                <dt>{umfang(ergebnis.anzahl)}</dt>
+                <dt>IBAN</dt>
+                <dd>{KONTO.iban}</dd>
+              </div>
+              <div>
+                <dt>Betrag</dt>
                 <dd>{euro(ergebnis.summeCent)}</dd>
+              </div>
+              <div>
+                <dt>Verwendungszweck</dt>
+                <dd>{ergebnis.name}</dd>
               </div>
             </dl>
             <p className="hinweis">
+              Bestellnummer {ergebnis.nummer}, {umfang(ergebnis.anzahl)}
+            </p>
+            <p className="hinweis">
               {ergebnis.mailVerschickt
-                ? 'Eine Bestätigung haben wir Ihnen per E-Mail geschickt.'
-                : 'Bitte notieren Sie sich die Bestellnummer für Rückfragen.'}
+                ? 'Diese Angaben haben wir Ihnen auch per E-Mail geschickt.'
+                : 'Bitte notieren Sie sich diese Angaben, bevor Sie die Seite schließen.'}
             </p>
             <button
               type="button"
